@@ -7,8 +7,9 @@ This repository holds the code for our submission to the Kaggle competition [Ass
 | Selected submission | `submissions/submitted.csv` |
 | Public leaderboard score | 0.62252 |
 | Local validation score | 0.6095 (mean over 200 random 298-paper subsets of non-ICLP training papers) |
-| Kaggle team name | TODO |
-| Report | TODO (link) |
+| Author | Nguyen Binh Nguyen (student ID 2252545), class CC01 |
+| Lecturer | Vu Ngoc Tu |
+| Kaggle team | Binh Nguyen Nguyen (single-member team) |
 
 ## 1. Input files and external data
 
@@ -54,7 +55,7 @@ python make_submission.py     # writes outputs/submission.csv
 
 `make_submission.py` fits both models on all 2,494 training papers, blends their ranks, zeroes the lowest 37.5% and writes `id,priority` with priorities in (0, 10]. It also checks that the file has 596 unique IDs and no negative or missing values.
 
-**About exact matches.** On the machine that produced our submission, `make_submission.py` reproduces `submissions/submitted.csv` byte for byte. Other CPUs and BLAS builds change the model predictions in their last digits, and because the blend averages two rankings, many papers share a rank, so a tiny change can move a few papers across a tie. Every validation number in Section 4 stays the same across the two machines we tried, to three decimals.
+**About exact matches.** On the machine that produced our submission, `make_submission.py` reproduces `submissions/submitted.csv` byte for byte (SHA-256 `04d59f7e10c1fa88e2e927215dffd401cd4f33b6a4902675663e084eb76047f2`). Other CPUs and BLAS builds change the model predictions in their last digits, and because the blend averages two rankings, many papers share a rank, so a tiny change can move a few papers across a tie. On a second machine, the rebuild matched the submitted file on 595 of 596 keep or drop decisions, with a Spearman rank correlation of 0.9996. Every validation number in Section 4 stays the same across both machines, to three decimals.
 
 ## 4. Local validation
 

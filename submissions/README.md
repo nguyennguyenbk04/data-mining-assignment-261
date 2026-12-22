@@ -1,4 +1,3 @@
 # Submitted file
 
-Save the exact CSV we submitted to Kaggle here as `submitted.csv`.
-Download it from the competition's Submissions tab (the file behind the 0.62252 Public score).
+`submitted.csv` is the exact CSV we submitted to Kaggle (Public score 0.62252).
