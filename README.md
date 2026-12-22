@@ -50,12 +50,11 @@ cd src
 python download_glove.py      # about 10 seconds; skips the download if ext/glove100.gz exists
 python emb.py                 # builds outputs/emb_tr.npy and outputs/emb_te.npy
 python make_submission.py     # writes outputs/submission.csv
-python compare.py             # compares it with submissions/submitted.csv
 ```
 
 `make_submission.py` fits both models on all 2,494 training papers, blends their ranks, zeroes the lowest 37.5% and writes `id,priority` with priorities in (0, 10]. It also checks that the file has 596 unique IDs and no negative or missing values.
 
-**About exact matches.** On the machine that produced our submission, `make_submission.py` reproduces `submissions/submitted.csv` byte for byte. Other CPUs and BLAS builds change the model predictions in their last digits, and because the blend averages two rankings, many papers share a rank, so a tiny change can move a paper across a tie. `compare.py` reports how close a rebuild comes: the share of identical priorities, the share of identical keep or drop decisions, and the Spearman rank correlation. Every validation number in Section 4 stays the same across the two machines we tried, to three decimals.
+**About exact matches.** On the machine that produced our submission, `make_submission.py` reproduces `submissions/submitted.csv` byte for byte. Other CPUs and BLAS builds change the model predictions in their last digits, and because the blend averages two rankings, many papers share a rank, so a tiny change can move a few papers across a tie. Every validation number in Section 4 stays the same across the two machines we tried, to three decimals.
 
 ## 4. Local validation
 
@@ -103,7 +102,6 @@ src/
   cv.py, cv2.py, blend.py, exp3.py   validation experiments
   eda.py, analysis.py                figures and tables in the report
   make_submission.py  final model
-  compare.py          compares a rebuilt submission with the submitted one
   download_glove.py   fetches the GloVe vectors
 ```
 
